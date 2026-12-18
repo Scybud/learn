@@ -1,26 +1,182 @@
-html,
-body {
-  font-family: "Poppins", Arial, sans-serif;
-  line-height: 1.5;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+/* ScyLearn base: layout, header, footer, shared pieces.
+   Colours, spacing and radius come from Scybud UI tokens only. */
+* {
+  box-sizing: border-box;
 }
 
-:root {
-  --font-size: clamp(1rem, 1.2rem, 4rem);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background: var(--bg-primary);
-  font-size: var(--font-size);
   color: var(--text-primary);
-}
-
-h1 {
-  text-align: center;
+  font-family: var(--font-primary);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
   color: var(--link);
+}
+
+.container {
+  width: min(1120px, 100% - 2 * var(--space-lg));
+  margin: 0 auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--card-bg);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: var(--font-bold);
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--primary-light);
+  font-weight: var(--font-medium);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.site-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.site-nav a:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.kicker {
+  color: var(--primary-light);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  margin: 0 0 8px;
+}
+
+.lead {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  max-width: 58ch;
+  margin: 0 0 22px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip,
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  background: var(--surface-secondary);
+}
+
+.tag {
+  color: var(--primary-light);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-primary);
+  margin-top: calc(var(--space-xl) * 2);
+  padding: var(--space-lg) 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text-primary);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Scene fills: Scybud tokens only, solid faces, no gradients */
+.scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.scene .p { fill: var(--primary); }
+.scene .pl { fill: var(--primary-light); }
+.scene .sec { fill: var(--secondary); }
+.scene .secl { fill: var(--secondary-light); }
+.scene .ok { fill: var(--success); }
+.scene .warn { fill: var(--warning); }
+.scene .dan { fill: var(--danger); }
+.scene .bg { fill: var(--bg-secondary); }
+.scene .surf { fill: var(--surface-primary); }
+.scene .ink { fill: var(--text-primary); }
+.scene .mut { fill: var(--muted); }
+.scene .sh { fill: var(--bg-primary); opacity: 0.36; }
+.scene .lt { fill: var(--text-primary); opacity: 0.2; }
+.scene .stp { stroke: var(--primary); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stpl { stroke: var(--primary-light); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stsec { stroke: var(--secondary); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stsecl { stroke: var(--secondary-light); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stink { stroke: var(--text-primary); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stmut { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stwarn { stroke: var(--warning); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .stok { stroke: var(--success); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .mono {
+  font-family: var(--font-mono);
+  font-weight: var(--font-bold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
