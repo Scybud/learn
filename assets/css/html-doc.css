@@ -1,0 +1,203 @@
+/* Sidebar is 260px, docs.css only offsets main by 250px */
+#main-doc {
+  margin-left: 260px;
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
+  box-sizing: border-box;
+}
+
+#main-doc > h1 {
+  margin: var(--space-md) 0;
+}
+
+#main-doc .main-section > section {
+  scroll-margin-top: var(--space-lg);
+  margin: var(--space-md) 0;
+  padding: var(--space-lg);
+}
+
+#main-doc .main-section > section > p,
+#main-doc .main-section > section > ul,
+#main-doc .main-section > section > ol {
+  max-width: 72ch;
+}
+
+#main-doc h2 {
+  text-align: left;
+}
+
+/* Why HTML list as cards */
+#why-html > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#why-html > ul > li {
+  background: var(--card-bg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+#why-html > ul > li p {
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+/* 3D concept scenes */
+.html-figure {
+  max-width: 860px;
+  margin: var(--space-lg) auto;
+  padding: var(--space-md);
+  background: var(--card-bg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+}
+
+.html-figure .scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.html-figure figcaption {
+  margin-top: var(--space-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+.html-figure figcaption strong {
+  color: var(--text-primary);
+}
+
+/* Scene fills, same classes as base.css */
+.scene .p {
+  fill: var(--primary);
+}
+.scene .pl {
+  fill: var(--primary-light);
+}
+.scene .sec {
+  fill: var(--secondary);
+}
+.scene .secl {
+  fill: var(--secondary-light);
+}
+.scene .ok {
+  fill: var(--success);
+}
+.scene .warn {
+  fill: var(--warning);
+}
+.scene .dan {
+  fill: var(--danger);
+}
+.scene .bg {
+  fill: var(--bg-secondary);
+}
+.scene .surf {
+  fill: var(--surface-primary);
+}
+.scene .ink {
+  fill: var(--text-primary);
+}
+.scene .mut {
+  fill: var(--muted);
+}
+.scene .sh {
+  fill: var(--bg-primary);
+  opacity: 0.36;
+}
+.scene .lt {
+  fill: var(--text-primary);
+  opacity: 0.2;
+}
+.scene .stp {
+  stroke: var(--primary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stsec {
+  stroke: var(--secondary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stink {
+  stroke: var(--text-primary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stmut {
+  stroke: var(--muted);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stwarn {
+  stroke: var(--warning);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stok {
+  stroke: var(--success);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .mono {
+  font-family: var(--font-mono);
+  font-weight: var(--font-bold);
+}
+
+.concept-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.concept-row a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.concept-row a:hover,
+.concept-row a:focus-visible {
+  background: var(--hover-bg);
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
+}
+
+@media (max-width: 800px) {
+  #main-doc {
+    margin-left: 0;
+    padding: var(--space-sm);
+  }
+
+  #main-doc .main-section > section {
+    margin: var(--space-sm) 0;
+    padding: var(--space-md);
+  }
+
+  .html-figure {
+    padding: var(--space-sm);
+  }
+}
