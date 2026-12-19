@@ -1,5 +1,5 @@
 :root {
-  --loghue-blue: #1565C0;
+  --loghue-blue: #1565c0;
   --canvart-gradient: linear-gradient(to right, #ffd21f, #ff751f);
   --scysearch-red: #df2935;
   --zefeed-green: #00bf63;
@@ -9,9 +9,173 @@
   font-size: 1.1rem;
   line-height: 1.7;
   color: var(--text-secondary);
-  margin: 0 var(--space-lg);
+  margin: 0;
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--border-primary);
+}
+
+/* Sidebar is 260px, docs.css only offsets main by 250px */
+#main-doc {
+  margin-left: 260px;
+  padding: var(--space-md) var(--space-lg) var(--space-xl);
+  box-sizing: border-box;
+}
+
+#main-doc > h1 {
+  margin: var(--space-md) 0;
+}
+
+#main-doc .main-section > section {
+  scroll-margin-top: var(--space-lg);
+  margin: var(--space-md) 0;
+  padding: var(--space-lg);
+}
+
+#main-doc .main-section > section > p,
+#main-doc .main-section > section > ul,
+#main-doc .main-section > section > ol {
+  max-width: 72ch;
+}
+
+#main-doc h2 {
+  text-align: left;
+}
+
+/* 3D concept scenes */
+.css-figure {
+  max-width: 860px;
+  margin: var(--space-lg) auto;
+  padding: var(--space-md);
+  background: var(--card-bg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+}
+
+.css-figure .scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.css-figure figcaption {
+  margin-top: var(--space-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+.css-figure figcaption strong {
+  color: var(--text-primary);
+}
+
+/* Scene fills, same classes as base.css */
+.scene .p {
+  fill: var(--primary);
+}
+.scene .pl {
+  fill: var(--primary-light);
+}
+.scene .sec {
+  fill: var(--secondary);
+}
+.scene .secl {
+  fill: var(--secondary-light);
+}
+.scene .ok {
+  fill: var(--success);
+}
+.scene .warn {
+  fill: var(--warning);
+}
+.scene .dan {
+  fill: var(--danger);
+}
+.scene .bg {
+  fill: var(--bg-secondary);
+}
+.scene .surf {
+  fill: var(--surface-primary);
+}
+.scene .ink {
+  fill: var(--text-primary);
+}
+.scene .mut {
+  fill: var(--muted);
+}
+.scene .sh {
+  fill: var(--bg-primary);
+  opacity: 0.36;
+}
+.scene .lt {
+  fill: var(--text-primary);
+  opacity: 0.2;
+}
+.scene .stp {
+  stroke: var(--primary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stsec {
+  stroke: var(--secondary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stink {
+  stroke: var(--text-primary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stmut {
+  stroke: var(--muted);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stwarn {
+  stroke: var(--warning);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .stok {
+  stroke: var(--success);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .mono {
+  font-family: var(--font-mono);
+  font-weight: var(--font-bold);
+}
+
+.concept-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.concept-row a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.concept-row a:hover,
+.concept-row a:focus-visible {
+  background: var(--hover-bg);
+  border-color: var(--border-secondary);
+  color: var(--text-primary);
 }
 
 .project-brief {
@@ -59,8 +223,10 @@
   cursor: pointer;
   background-position: center;
   width: 100%;
+  height: auto;
+  display: block;
   border: 1px solid var(--border-primary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }
 .img-credit {
   position: absolute;
@@ -87,182 +253,218 @@
   padding: var(--space-sm) var(--space-md);
   background: var(--bg-primary);
   border-radius: var(--radius-lg);
-  transition: background 0.4s ease;
+  transition: background var(--transition-normal);
 }
 .main-details summary:hover {
   background: var(--hover-bg);
 }
 
- .copy-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4em;
-        margin: 0.75em 0;
-        padding: 0.55em 1.1em;
-        background: #1a1a1a;
-        color: #f5f5f5;
-        border: 1px solid #333;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-family: inherit;
-        cursor: pointer;
-        transition:
-          background 0.15s ease,
-          border-color 0.15s ease;
-      }
- 
-      .copy-btn:hover {
-        background: #262626;
-        border-color: #444;
-      }
- 
-      .copy-btn:active {
-        background: #2f2f2f;
-      }
- 
-      .screenshot-checkpoint {
-                position: relative;
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.75em 0;
+  padding: 0.55em 1.1em;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background var(--transition-normal),
+    border-color var(--transition-normal);
+}
 
-        margin: 1.5em 0;
-        padding: 1em;
-        border: 1px dashed #333;
-        border-radius: 10px;
-        background: #0a0a0a;
-      }
- 
-      .checkpoint-image-wrap {
-        display: block;
-      }
- 
-      .checkpoint-img {
-        width: 100%;
-        border-radius: 8px;
-        display: block;
-      }
- 
-      .checkpoint-placeholder {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5em;
-        min-height: 180px;
-        border: 1px dashed #444;
-        border-radius: 8px;
-        background: #111;
-        color: #999;
-        text-align: center;
-        padding: 1.5em;
-      }
- 
-      .checkpoint-placeholder-icon {
-        font-size: 2rem;
-      }
- 
-      .checkpoint-placeholder-text {
-        font-size: 0.9rem;
-        line-height: 1.5;
-      }
- 
-      .checkpoint-caption {
-        margin-top: 0.75em;
-        font-size: 0.9rem;
-        color: #aaa;
-      }
- 
-      /* Styles for the Real Project catalog cards */
-      .real-project-catalog {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-        margin: 1.5em 0;
-      }
- 
-      .project-card {
-        display: flex;
-        flex-direction: column;
-        background: #111;
-        border: 1px solid #2c2f36;
-        border-radius: 8px;
-        overflow: hidden;
-        transition: border-color 0.2s ease;
-      }
-      
-      .project-card:hover,
-      .project-card:focus-within {
-        border-color: #444;
-      }
-      
-      .project-card-media {
-        position: relative;
-        border-bottom: 1px solid #2c2f36;
-        background: #0a0a0a;
-      }
- 
-      .project-card-media img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-      }
- 
-      .project-card-media .img-credit {
-        margin: 0;
-        padding: 6px 12px;
-        font-size: 0.75rem;
-        color: #777;
-      }
- 
-      .project-card-body {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex: 1;
-        padding: 16px;
-      }
- 
-      .project-card-product {
-        margin: 0;
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #9ca3af;
-      }
- 
-      .project-card-page {
-        margin: 0;
-        font-size: 1.125rem;
-        font-weight: 700;
-        color: #fff;
-      }
- 
-      .project-card-description {
-        margin: 0;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: #d1d5db;
-      }
- 
-      .project-card-difficulty {
-        margin: 4px 0 0;
-        align-self: flex-start;
-        padding: 2px 10px;
-        font-size: 0.75rem;
-        color: #afccff;
-        background: #1c1c1c;
-        border: 1px solid #2c2f36;
-        border-radius: 999px;
-      }
- 
-      .project-card-link {
-        margin-top: auto;
-        padding-top: 12px;
-        color: #afccff;
-        font-weight: 600;
-        font-size: 0.875rem;
-        text-decoration: none;
-      }
- 
-      .project-card-link:hover,
-      .project-card-link:focus-visible {
-        text-decoration: underline;
-      }
+.copy-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-secondary);
+}
+
+.copy-btn:active {
+  background: var(--surface-secondary);
+}
+
+.screenshot-checkpoint {
+  position: relative;
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  border: 1px dashed var(--border-secondary);
+  border-radius: var(--radius-md);
+  background: var(--surface-secondary);
+}
+
+.checkpoint-image-wrap {
+  display: block;
+}
+
+.checkpoint-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.checkpoint-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 180px;
+  border: 1px dashed var(--border-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--surface-primary);
+  color: var(--muted);
+  text-align: center;
+  padding: var(--space-lg);
+}
+
+.checkpoint-placeholder-icon {
+  font-size: 2rem;
+}
+
+.checkpoint-placeholder-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.checkpoint-caption {
+  margin-top: 0.75em;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Real Project catalog cards */
+.real-project-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1.5em 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    border-color var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--border-secondary);
+  transform: translateY(-2px);
+}
+
+.project-card-media {
+  position: relative;
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+}
+
+.project-card-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-card-media .img-credit {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 16px;
+}
+
+.project-card-product {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.project-card-page {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-card-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.project-card-difficulty {
+  margin: 4px 0 0;
+  align-self: flex-start;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  color: var(--primary-light);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+}
+
+.project-card-link {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--link);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.project-card-link:hover,
+.project-card-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  #main-doc {
+    margin-left: 0;
+    padding: var(--space-sm);
+  }
+
+  #main-doc .main-section > section {
+    margin: var(--space-sm) 0;
+    padding: var(--space-md);
+  }
+
+  .css-figure {
+    padding: var(--space-sm);
+  }
+
+  .project-brief {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .copy-btn,
+  .main-details summary {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
